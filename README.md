@@ -32,3 +32,12 @@ docker compose up -d
 On a fresh database, finish the WordPress install, activate the theme, and load
 the demo content with the `seed.php` next to each theme, using the `./wp`
 wrapper around WP-CLI (for example `./wp eval-file /project/seed.php`).
+
+## Static snapshots (Vercel)
+
+`static/<site>` holds a static snapshot of each site, made with
+`node tools/export-static.mjs http://localhost:<port> static/<site>` while the
+Docker stack is running. Each folder deploys as its own static Vercel project.
+There is no WordPress server behind the snapshots, so the shop cart, the
+restaurant booking form, the festival waitlist, search and the admin do not
+work there; those actions show a "no server" notice instead.
