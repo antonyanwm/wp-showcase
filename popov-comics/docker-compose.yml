@@ -1,0 +1,56 @@
+name: wp-popov
+
+# Project 3 — comic fan site about Pavel  →  http://localhost:8083
+# Self-contained (own database) so it never touches the wp-presentation stack.
+
+x-wp-env: &wp-env
+  WORDPRESS_DB_HOST: db
+  WORDPRESS_DB_USER: wp
+  WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+  WORDPRESS_DB_NAME: wp
+  WORDPRESS_TABLE_PREFIX: pop_
+
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wp
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+
+  site:
+    image: wordpress:apache
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["8083:80"]
+    environment:
+      <<: *wp-env
+    volumes:
+      - site_wp:/var/www/html
+      - ./theme:/var/www/html/wp-content/themes/popov-comics
+      - ./seed.php:/project/seed.php:ro
+
+  cli:
+    image: wordpress:cli
+    profiles: [cli]
+    user: "33:33"
+    depends_on: [site]
+    environment:
+      <<: *wp-env
+      HOME: /tmp
+    volumes:
+      - site_wp:/var/www/html
+      - ./theme:/var/www/html/wp-content/themes/popov-comics
+      - ./seed.php:/project/seed.php:ro
+
+volumes:
+  db_data:
+  site_wp:

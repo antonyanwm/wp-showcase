@@ -1,0 +1,142 @@
+name: wp-presentation
+
+x-wp-env: &wp-env
+  WORDPRESS_DB_HOST: db
+  WORDPRESS_DB_USER: wp
+  WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+  WORDPRESS_DB_NAME: wp
+
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wp
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+
+  # Project 1 — photography gallery  →  http://localhost:8081
+  gallery:
+    image: wordpress:apache
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["8081:80"]
+    environment:
+      <<: *wp-env
+      WORDPRESS_TABLE_PREFIX: gal_
+    volumes:
+      - gallery_wp:/var/www/html
+      - ./gallery/theme:/var/www/html/wp-content/themes/obscura
+      - ./gallery:/project:ro
+
+  # Project 2 — fashion e-commerce (WooCommerce)  →  http://localhost:8082
+  shop:
+    image: wordpress:apache
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["8082:80"]
+    environment:
+      <<: *wp-env
+      WORDPRESS_TABLE_PREFIX: shop_
+    volumes:
+      - shop_wp:/var/www/html
+      - ./ecommerce/theme:/var/www/html/wp-content/themes/vanta
+      - ./ecommerce:/project:ro
+
+  gallery-cli:
+    image: wordpress:cli
+    profiles: [cli]
+    user: "33:33"
+    depends_on: [gallery]
+    environment:
+      <<: *wp-env
+      WORDPRESS_TABLE_PREFIX: gal_
+      HOME: /tmp
+    volumes:
+      - gallery_wp:/var/www/html
+      - ./gallery/theme:/var/www/html/wp-content/themes/obscura
+      - ./gallery:/project:ro
+
+  shop-cli:
+    image: wordpress:cli
+    profiles: [cli]
+    user: "33:33"
+    depends_on: [shop]
+    environment:
+      <<: *wp-env
+      WORDPRESS_TABLE_PREFIX: shop_
+      HOME: /tmp
+    volumes:
+      - shop_wp:/var/www/html
+      - ./ecommerce/theme:/var/www/html/wp-content/themes/vanta
+      - ./ecommerce:/project:ro
+
+  # Project 3 — open-fire restaurant with table reservations  →  http://localhost:8084
+  restaurant:
+    image: wordpress:apache
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["8084:80"]
+    environment:
+      <<: *wp-env
+      WORDPRESS_TABLE_PREFIX: emb_
+    volumes:
+      - restaurant_wp:/var/www/html
+      - ./restaurant/theme:/var/www/html/wp-content/themes/ember
+      - ./restaurant:/project:ro
+
+  restaurant-cli:
+    image: wordpress:cli
+    profiles: [cli]
+    user: "33:33"
+    depends_on: [restaurant]
+    environment:
+      <<: *wp-env
+      WORDPRESS_TABLE_PREFIX: emb_
+      HOME: /tmp
+    volumes:
+      - restaurant_wp:/var/www/html
+      - ./restaurant/theme:/var/www/html/wp-content/themes/ember
+      - ./restaurant:/project:ro
+
+  # Project 4 — music festival: line-up, timetable, personal schedule  →  http://localhost:8085
+  festival:
+    image: wordpress:apache
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["8085:80"]
+    environment:
+      <<: *wp-env
+      WORDPRESS_TABLE_PREFIX: fest_
+    volumes:
+      - festival_wp:/var/www/html
+      - ./festival/theme:/var/www/html/wp-content/themes/afterglow
+      - ./festival:/project:ro
+
+  festival-cli:
+    image: wordpress:cli
+    profiles: [cli]
+    user: "33:33"
+    depends_on: [festival]
+    environment:
+      <<: *wp-env
+      WORDPRESS_TABLE_PREFIX: fest_
+      HOME: /tmp
+    volumes:
+      - festival_wp:/var/www/html
+      - ./festival/theme:/var/www/html/wp-content/themes/afterglow
+      - ./festival:/project:ro
+
+volumes:
+  festival_wp:
+  restaurant_wp:
+  db_data:
+  gallery_wp:
+  shop_wp:

@@ -1,0 +1,56 @@
+name: wp-popov-v2
+
+# Version 2 — the cinematic comic about Pavel  →  http://localhost:8093
+# Self-contained (own database), so version 1 on :8083 is never touched.
+
+x-wp-env: &wp-env
+  WORDPRESS_DB_HOST: db
+  WORDPRESS_DB_USER: wp
+  WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+  WORDPRESS_DB_NAME: wp
+  WORDPRESS_TABLE_PREFIX: pv2_
+
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wp
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+
+  site:
+    image: wordpress:apache
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["8093:80"]
+    environment:
+      <<: *wp-env
+    volumes:
+      - site_wp:/var/www/html
+      - ./theme:/var/www/html/wp-content/themes/popov-comics-v2
+      - ./seed.php:/project/seed.php:ro
+
+  cli:
+    image: wordpress:cli
+    profiles: [cli]
+    user: "33:33"
+    depends_on: [site]
+    environment:
+      <<: *wp-env
+      HOME: /tmp
+    volumes:
+      - site_wp:/var/www/html
+      - ./theme:/var/www/html/wp-content/themes/popov-comics-v2
+      - ./seed.php:/project/seed.php:ro
+
+volumes:
+  db_data:
+  site_wp:
