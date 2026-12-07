@@ -679,7 +679,8 @@ html:not(.js) .wipe { display: none; }
   .disc { top: auto; bottom: 70px; right: 6%; width: 130px; }
   .disc span { font-size: 90px; }
   .burger { display: grid; }
-  .nav { position: absolute; left: 0; right: 0; top: var(--bar); background: var(--ink); flex-direction: column; padding: 10px 20px 18px; gap: 2px; border-bottom: 4px solid var(--yellow); transform: translateY(-12px); opacity: 0; visibility: hidden; transition: transform .25s var(--pop), opacity .2s, visibility .2s; }
+  /* z-index keeps the open menu above the scenes bar and progress bar, whose transforms would otherwise paint over it */
+  .nav { position: absolute; z-index: 10; left: 0; right: 0; top: var(--bar); background: var(--ink); flex-direction: column; padding: 10px 20px 18px; gap: 2px; border-bottom: 4px solid var(--yellow); transform: translateY(-12px); opacity: 0; visibility: hidden; transition: transform .25s var(--pop), opacity .2s, visibility .2s; }
   .nav.open { transform: none; opacity: 1; visibility: visible; }
   .nav a { font-size: 26px; padding: 8px 10px 6px; }
   .hero { padding-top: 26px; }
