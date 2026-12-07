@@ -37,7 +37,8 @@ wrapper around WP-CLI (for example `./wp eval-file /project/seed.php`).
 
 `static/<site>` holds a static snapshot of each site, made with
 `node tools/export-static.mjs http://localhost:<port> static/<site>` while the
-Docker stack is running. Each folder deploys as its own static Vercel project.
+Docker stack is running. Each folder is the root directory of its own Vercel
+project (`wp-showcase-<site>`), and every push to `main` redeploys all six.
 There is no WordPress server behind the snapshots, so the shop cart, the
 restaurant booking form, the festival waitlist, search and the admin do not
 work there; those actions show a "no server" notice instead.
