@@ -32,7 +32,6 @@ function p2_types() {
         'p2_plugin'  => ['Game plugins',    'dashicons-plugins-checked'],
         'p2_review'  => ['Critics',         'dashicons-format-quote'],
         'p2_price'   => ['Box office',      'dashicons-tickets-alt'],
-        'p2_faq'     => ['FAQ',             'dashicons-editor-help'],
         'p2_credit'  => ['End credits',     'dashicons-editor-ol'],
         'p2_case'    => ['Case files',      'dashicons-portfolio'],
         'p2_quiz'    => ['Hero test: questions', 'dashicons-forms'],

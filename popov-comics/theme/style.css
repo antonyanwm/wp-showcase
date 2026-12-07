@@ -233,17 +233,6 @@ h3 { font-size: 24px; }
 .prices .price { font-family: var(--display); white-space: nowrap; }
 .prices .real { background: var(--green); border: 2px solid var(--ink); font-size: 11px; font-weight: 800; text-transform: uppercase; padding: 1px 6px; margin-left: 8px; vertical-align: middle; white-space: nowrap; }
 
-/* ---------- faq ---------- */
-.faq { display: grid; gap: 18px; max-width: 860px; }
-.faq details { background: #fff; border: var(--line); box-shadow: 6px 6px 0 var(--ink); }
-.faq summary { cursor: pointer; list-style: none; padding: 18px 22px; font-weight: 800; font-size: 20px; display: flex; justify-content: space-between; gap: 16px; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font-family: var(--display); font-size: 26px; line-height: 1; }
-.faq details[open] summary::after { content: "–"; }
-.faq details[open] summary { background: var(--yellow); border-bottom: var(--line); }
-.faq .answer { padding: 16px 22px 20px; font-family: var(--hand); font-size: 23px; line-height: 1.25; }
-.faq .answer p { margin: 0; }
-
 /* ---------- finale / footer ---------- */
 .finale { background: var(--ink); color: var(--paper); text-align: center; padding: 90px 0; }
 .finale h2 { color: var(--yellow); font-size: clamp(38px, 6.6vw, 84px); }

@@ -48,7 +48,6 @@
       <a href="#game">Game</a>
       <a href="#critics">Critics</a>
       <a href="#tickets">Tickets</a>
-      <a href="#faq">FAQ</a>
     </div>
   </nav>
   <?php endif; ?>

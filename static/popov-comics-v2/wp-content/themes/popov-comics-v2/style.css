@@ -410,20 +410,6 @@ h3 { font-size: 30px; }
 .ticket-stub { flex: 0 0 170px; background: var(--yellow); border: var(--line); border-left: 0; display: grid; place-items: center; text-align: center; padding: 10px; font-family: var(--display); font-size: 30px; line-height: 1; letter-spacing: .03em; -webkit-mask: radial-gradient(circle 12px at 100% 50%, transparent 98%, #000); mask: radial-gradient(circle 12px at 100% 50%, transparent 98%, #000); }
 .ticket.real .ticket-stub { background: var(--green); font-size: 44px; }
 
-/* ---------- FAQ ---------- */
-.faq-sec { padding-top: 20px; }
-.faq { display: grid; gap: 16px; }
-.faq details { background: #fff; border: var(--line); box-shadow: 6px 6px 0 var(--ink); }
-.faq summary { list-style: none; cursor: pointer; padding: 16px 64px 16px 20px; font-weight: 700; font-size: 22px; position: relative; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; position: absolute; right: 14px; top: 50%; width: 36px; height: 36px; margin-top: -18px; display: grid; place-items: center; background: var(--yellow); border: 3px solid var(--ink); font-family: var(--display); font-size: 30px; line-height: 1; transition: transform .3s var(--pop), background .2s; }
-.faq details[open] summary::after { transform: rotate(135deg); background: var(--red); color: #fff; }
-.faq summary:hover { background: #fff9e6; }
-.answer { padding: 0 20px 18px; }
-.answer p { margin: 0; font-size: 20px; }
-.faq details[open] .answer { animation: answer .35s var(--pop); }
-@keyframes answer { from { opacity: 0; transform: translateY(-10px); } }
-
 /* ---------- credits ---------- */
 .credits { background: #000; color: #fff; padding: 60px 0; border-top: var(--line); }
 .credits-roll { height: 440px; overflow: hidden; position: relative; text-align: center; -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); }

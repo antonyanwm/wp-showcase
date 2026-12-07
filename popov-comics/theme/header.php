@@ -17,7 +17,6 @@
       <a href="#strip">Comic</a>
       <a href="#game">Game</a>
       <a href="#reviews">Reviews</a>
-      <a href="#faq">FAQ</a>
     </nav>
     <span class="issue">Issue #131 · cover price: $29/hr</span>
   </div>

@@ -100,15 +100,6 @@ $data = [
         ['Emergency. Friday. 6 p.m.', '', ['price' => 'cape is at the cleaners']],
     ],
 
-    'p2_faq' => [
-        ['Why is there a Version 2?', 'Because Version 1 loaded in 0.9 seconds and Pavel said “we can do better”.'],
-        ['Is the trailer real?', 'As real as “unlimited” hosting.'],
-        ['Are the numbers real?', 'The ones stamped FACT come from his public Upwork profile. The rest come from our imagination, which has no Job Success score.'],
-        ['Can I put a slider on the homepage?', 'You may. Pavel will find out. Pavel always finds out.'],
-        ['Does he ever sleep?', 'Only after a backup. Which makes him the only one of us who sleeps well.'],
-        ['Is this site on WordPress too?', 'Of course. He would have checked the source.'],
-    ],
-
     // Case files (dramatized, invented clients). before/after = PageSpeed.
     'p2_case' => [
         ['The Curse of the 47 Plugins', 'A bakery website that took longer to load than the bread took to bake. Pavel opened the plugin list, scrolled for a while, and kept scrolling. Forty-one were deleted. Nobody has missed the falling-snow effect.', ['icon' => '🧁', 'tone' => 'pink', 'sfx' => 'CRUNCH!', 'villain' => 'Plugin hoarding', 'time' => 'one afternoon', 'before' => 19, 'after' => 99, 'stat' => 'Plugins removed: 41. Croissant sales: up.']],

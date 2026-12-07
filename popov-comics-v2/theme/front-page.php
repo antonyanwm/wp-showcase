@@ -277,23 +277,9 @@ $frames  = p2_items('p2_frame');
   </div>
 </section>
 
-<section class="section faq-sec" id="faq">
-  <div class="wrap narrow">
-    <?php p2_head('08', 'Ask the hero'); ?>
-    <div class="faq">
-      <?php foreach (p2_items('p2_faq') as $i => $q) : ?>
-        <details class="reveal" data-fx="up" style="--i:<?php echo (int) $i; ?>">
-          <summary><?php echo esc_html($q->post_title); ?></summary>
-          <div class="answer"><p><?php echo p2_text($q); ?></p></div>
-        </details>
-      <?php endforeach; ?>
-    </div>
-  </div>
-</section>
-
 <section class="section more" id="more">
   <div class="wrap">
-    <?php p2_head('09', 'Extended universe', 'The movie is over, the franchise is not. Pick a spin-off.'); ?>
+    <?php p2_head('08', 'Extended universe', 'The movie is over, the franchise is not. Pick a spin-off.'); ?>
     <div class="more-grid">
       <a class="panel more-card reveal" data-fx="up" style="--i:0" href="<?php echo esc_url(p2_link('case-files')); ?>">
         <span class="more-ico" aria-hidden="true">🗂️</span><h3>Case Files</h3><p>Six websites. Six rescues. Before and after.</p><span class="more-go">Open ▸</span>

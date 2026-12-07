@@ -66,15 +66,6 @@ $data = [
         ['Make the logo bigger', '', ['price' => '$29 × ∞']],
         ['Urgent, due yesterday, Friday evening', '', ['price' => 'cape is at the cleaners']],
     ],
-
-    'pp_faq' => [
-        ['Has he really built more than 130 websites?', 'That is what the profile says, and the profile does not lie. The exact number is unknown: he shipped another one while you were reading this.'],
-        ['Why exactly $29 an hour?', 'Because $30 is a round number, and the only round number Pavel likes is a PageSpeed score.'],
-        ['What happens if I ask for “one tiny tweak”?', 'He will smile. He will open staging. And a minute later you will understand that tiny tweaks do not exist.'],
-        ['Can I put a slider on the homepage?', 'You can. Once. Then Pavel comes at night and silently removes it.'],
-        ['Does he ever sleep?', 'Yes, but only after a backup. Which makes him the only one of us who sleeps soundly.'],
-        ['Is this site on WordPress too?', 'Obviously. We are not suicidal — he would check.'],
-    ],
 ];
 
 foreach ($data as $type => $rows) {

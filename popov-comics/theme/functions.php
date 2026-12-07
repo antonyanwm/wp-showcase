@@ -30,7 +30,6 @@ function popov_types() {
         'pp_plugin' => ['Villain plugins', 'dashicons-plugins-checked'],
         'pp_review' => ['Reviews',       'dashicons-format-quote'],
         'pp_price'  => ['Price list',        'dashicons-money-alt'],
-        'pp_faq'    => ['FAQ',      'dashicons-editor-help'],
     ];
 }
 

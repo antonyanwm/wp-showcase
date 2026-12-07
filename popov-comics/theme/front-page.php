@@ -239,23 +239,6 @@ $profile = popov_profile_url();
   </div>
 </section>
 
-<section class="section" id="faq" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="caption">Chapter 8</span>
-      <h2>Ask the hero</h2>
-    </div>
-    <div class="faq">
-      <?php foreach (popov_items('pp_faq') as $q) : ?>
-        <details class="reveal">
-          <summary><?php echo esc_html($q->post_title); ?></summary>
-          <div class="answer"><p><?php echo popov_text($q); ?></p></div>
-        </details>
-      <?php endforeach; ?>
-    </div>
-  </div>
-</section>
-
 <section class="finale">
   <div class="wrap">
     <span class="sfx" style="font-size:44px">THE END?</span>
