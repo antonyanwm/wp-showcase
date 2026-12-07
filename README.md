@@ -2,14 +2,14 @@
 
 Six custom WordPress themes, each running as its own site in Docker.
 
-| Site | Theme | Stack folder | Local URL |
-|---|---|---|---|
-| Obscura — photography gallery | `presentation/gallery/theme` | `presentation` | http://localhost:8081 |
-| Vanta — fashion shop (WooCommerce) | `presentation/ecommerce/theme` | `presentation` | http://localhost:8082 |
-| Ember — open-fire restaurant | `presentation/restaurant/theme` | `presentation` | http://localhost:8084 |
-| Afterglow — music festival | `presentation/festival/theme` | `presentation` | http://localhost:8085 |
-| Popov Comics | `popov-comics/theme` | `popov-comics` | http://localhost:8083 |
-| Popov Comics v2 | `popov-comics-v2/theme` | `popov-comics-v2` | http://localhost:8093 |
+| Site | Theme | Stack folder | Local URL | Live demo |
+|---|---|---|---|---|
+| Obscura — photography gallery | `presentation/gallery/theme` | `presentation` | http://localhost:8081 | https://wp-showcase-obscura.vercel.app |
+| Vanta — fashion shop (WooCommerce) | `presentation/ecommerce/theme` | `presentation` | http://localhost:8082 | https://wp-showcase-vanta.vercel.app |
+| Ember — open-fire restaurant | `presentation/restaurant/theme` | `presentation` | http://localhost:8084 | https://wp-showcase-ember.vercel.app |
+| Afterglow — music festival | `presentation/festival/theme` | `presentation` | http://localhost:8085 | https://wp-showcase-afterglow.vercel.app |
+| Popov Comics | `popov-comics/theme` | `popov-comics` | http://localhost:8083 | https://wp-showcase-popov-comics.vercel.app |
+| Popov Comics v2 | `popov-comics-v2/theme` | `popov-comics-v2` | http://localhost:8093 | https://wp-showcase-popov-comics-v2.vercel.app |
 
 ## Screenshots
 
